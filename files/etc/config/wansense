@@ -1,0 +1,62 @@
+# wansense UCI 默认配置
+# 多 WAN 智能选路 - 运营商归属驱动
+
+config global
+	# 总开关
+	option enabled '1'
+	# 数据抓取时刻（小时 0-23），每日一次
+	option update_hour '2'
+	# 探测+应用周期（秒），用于跟踪线路质量变化
+	option interval '3600'
+	# 策略模式: auto=按探测矩阵自动选路; manual=手动锁定(见 cat.manual_wan)
+	option mode 'auto'
+
+# 第一条 WAN: 移动
+config wan 'mobile'
+	option iface 'wan'
+	option name 'mobile'
+	option gateway ''
+	option table '100'
+	option mark '0x10'
+
+# 第二条 WAN: 华数
+config wan 'wasu'
+	option iface 'wan2'
+	option name 'wasu'
+	option gateway ''
+	option table '101'
+	option mark '0x20'
+
+# 探测目标: 每类运营商选稳定 DNS/主机
+# host 留空 = 不探测该类（按默认路由或 pin）
+config target 'mobile'
+	option cat 'mobile'
+	option host '221.176.136.81'
+
+config target 'wasu'
+	option cat 'wasu'
+	option host ''
+
+config target 'telecom'
+	option cat 'telecom'
+	option host '202.96.128.86'
+
+config target 'unicom'
+	option cat 'unicom'
+	option host '210.22.2.2'
+
+config target 'edu'
+	option cat 'edu'
+	option host '202.112.0.86'
+
+config target 'guangdian'
+	option cat 'guangdian'
+	option host ''
+
+config target 'cloud'
+	option cat 'cloud'
+	option host '223.5.5.5'
+
+config target 'othercn'
+	option cat 'othercn'
+	option host ''

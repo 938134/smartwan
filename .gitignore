@@ -1,0 +1,10 @@
+# 测试/构建产物
+_test*/
+_full*/
+_fulldb*/
+_testdb/
+_ipcn.html
+_wasu*.html
+_wasu*.txt
+wansense-*.run
+*.tgz

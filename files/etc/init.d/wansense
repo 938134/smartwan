@@ -1,0 +1,46 @@
+#!/bin/sh /etc/rc.common
+# wansense 服务: 注册 cron 周期任务 + 首次运行
+START=90
+STOP=10
+PROG=/usr/share/wansense
+
+install_cron() {
+  config_load wansense
+  config_get hour global update_hour 2
+  hour=${hour:-2}
+  c1="0 * * * * $PROG/scripts/probe_apply.sh >> $PROG/wansense.log 2>&1"
+  c2="0 $hour * * * $PROG/scripts/update_data.sh >> $PROG/wansense.log 2>&1"
+  (
+    crontab -l 2>/dev/null | grep -v "wansense/scripts/" || true
+    echo "$c1"
+    echo "$c2"
+  ) | crontab - 2>/dev/null || true
+}
+
+remove_cron() {
+  crontab -l 2>/dev/null | grep -v "wansense/scripts/" | crontab - 2>/dev/null || true
+}
+
+start() {
+  mkdir -p "$PROG/prefixes" "$PROG/db"
+  config_load wansense 2>/dev/null || true
+  config_get_bool enabled global enabled 1
+  if [ "$enabled" = "1" ]; then
+    install_cron
+    # 无数据则首次全链跑（后台，避免阻塞启动）
+    if [ ! -f "$PROG/db/meta.json" ]; then
+      "$PROG/scripts/run_once.sh" "$PROG" >/dev/null 2>&1 &
+    fi
+  else
+    remove_cron
+  fi
+}
+
+stop() {
+  remove_cron
+}
+
+restart() {
+  stop
+  start
+}

@@ -1,0 +1,9 @@
+# 强制脚本类用 LF（OpenWrt 上 CRLF 会导致 /bin/sh^M 错误）
+* text=auto
+*.sh text eol=lf
+*.lua text eol=lf
+*.js text eol=lf
+*.yml text eol=lf
+install.sh text eol=lf
+build_run.sh text eol=lf
+*.run text eol=lf
