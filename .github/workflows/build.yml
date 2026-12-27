@@ -1,6 +1,6 @@
 name: build-run
 
-# 打 v* tag 或手动触发时构建,产出单文件自解压安装器 wansense-<ver>.run
+# 打 v* tag 或手动触发时构建,产出单文件自解压安装器 smartwan-<ver>.run
 on:
   push:
     tags: ['v*']
@@ -16,24 +16,24 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build .run installer
-        run: sh build_run.sh "wansense-${GITHUB_REF_NAME#v}.run"
+        run: sh build_run.sh "smartwan-${GITHUB_REF_NAME#v}.run"
 
       - name: Verify payload structure
         run: |
-          ls -la wansense-*.run
-          grep -q '__PAYLOAD_START__' wansense-*.run && echo "payload marker OK"
+          ls -la smartwan-*.run
+          grep -q '__PAYLOAD_START__' smartwan-*.run && echo "payload marker OK"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: wansense-run
-          path: wansense-*.run
+          name: smartwan-run
+          path: smartwan-*.run
           if-no-files-found: error
 
       - name: Attach to release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: wansense-*.run
+          files: smartwan-*.run
           overwrite_files: true
           generate_release_notes: true

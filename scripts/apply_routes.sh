@@ -1,5 +1,5 @@
 #!/bin/sh
-# wansense apply_routes.sh
+# smartwan apply_routes.sh
 # 决策 + 策略路由注入
 # 1) 读 matrix.json，用 lua 做决策 -> decision.txt  (cat<TAB>best_wan)
 # 2) pin 类(mobile/wasu) 绑同名 WAN；probe 类取质量矩阵最高分 WAN
@@ -8,10 +8,10 @@
 # 环境: DRY_RUN=1 仅打印不执行
 set -eu
 
-DIR="${1:-/usr/share/wansense}"
+DIR="${1:-/usr/share/smartwan}"
 DB="$DIR/db"
 MATRIX="$DIR/matrix.json"
-CFG="wansense"
+CFG="smartwan"
 DRY="${DRY_RUN:-0}"
 
 run() {
@@ -23,7 +23,7 @@ run() {
 }
 
 # ---------- 读 WAN 列表: iface|name|gw|table|mark ----------
-# 从 uci wansense.@wan[i] 读；无则用默认 wan/mobile, wan2/wasu
+# 从 uci smartwan.@wan[i] 读；无则用默认 wan/mobile, wan2/wasu
 WANS=""
 i=0
 while :; do
@@ -118,8 +118,8 @@ EOF
     if [ "$name" = "$best" ]; then mark="$m"; break; fi
   done
   [ -n "$mark" ] || continue
-  run iptables -t mangle -C WANSENSE -m set --match-set "wansense_$cat" dst -j MARK --set-mark "$mark" 2>/dev/null ||
-    run iptables -t mangle -A WANSENSE -m set --match-set "wansense_$cat" dst -j MARK --set-mark "$mark"
+  run iptables -t mangle -C WANSENSE -m set --match-set "smartwan_$cat" dst -j MARK --set-mark "$mark" 2>/dev/null ||
+    run iptables -t mangle -A WANSENSE -m set --match-set "smartwan_$cat" dst -j MARK --set-mark "$mark"
 done < "$DIR/decision.txt"
 
 # 4. ip rule fwmark -> 对应路由表

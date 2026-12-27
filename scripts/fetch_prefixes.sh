@@ -1,11 +1,11 @@
 #!/bin/sh
-# wansense fetch_prefixes.sh
+# smartwan fetch_prefixes.sh
 # 抓取中国运营商/云厂商 IPv4 段（主源: ipcn.chacuo.net，每日更新）
 # 用法: fetch_prefixes.sh [输出目录]
 # 可选: ONLY="i_CMNET i_WASU" 只拉指定类别（测试用）
 set -eu
 
-OUT="${1:-/usr/share/wansense/prefixes}"
+OUT="${1:-/usr/share/smartwan/prefixes}"
 TMP="${OUT}/.tmp"
 BASE="http://ipcn.chacuo.net"
 

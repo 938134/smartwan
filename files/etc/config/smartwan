@@ -1,4 +1,4 @@
-# wansense UCI 默认配置
+# smartwan UCI 默认配置
 # 多 WAN 智能选路 - 运营商归属驱动
 
 config global

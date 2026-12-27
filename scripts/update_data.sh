@@ -1,7 +1,7 @@
 #!/bin/sh
 # 每日数据更新: 抓取运营商段 + 重建归属库
 set -eu
-DIR="${1:-/usr/share/wansense}"
+DIR="${1:-/usr/share/smartwan}"
 S="$DIR/scripts"
 mkdir -p "$DIR/prefixes" "$DIR/db"
 echo "=== $(date '+%F %T') update_data ==="

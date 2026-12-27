@@ -1,4 +1,4 @@
-# wansense — 多 WAN 智能选路
+# smartwan — 多 WAN 智能选路
 
 运营商归属驱动的多宽带自动选路，面向 OpenWrt / iStoreOS（双 WAN：移动 + 华数）。
 
@@ -21,8 +21,8 @@
 ## 安装
 
 ```sh
-scp wansense-0.1.0.run root@10.10.10.1:/tmp/
-ssh root@10.10.10.1 'sh /tmp/wansense.run'
+scp smartwan-0.1.0.run root@10.10.10.1:/tmp/
+ssh root@10.10.10.1 'sh /tmp/smartwan.run'
 ```
 
 自解压安装器，幂等，保留已有 UCI 配置。
@@ -32,9 +32,9 @@ ssh root@10.10.10.1 'sh /tmp/wansense.run'
 LuCI → 网络 → **多 WAN 智能选路**（只读总览 + 手动触发）。
 
 - 依赖：`ipset` `ip-route` `lua-cjson` `ip-full`（安装器自动装）
-- 日志：`/usr/share/wansense/wansense.log`
+- 日志：`/usr/share/smartwan/smartwan.log`
 
-## 配置（/etc/config/wansense）
+## 配置（/etc/config/smartwan）
 
 - `global.enabled` 总开关
 - `global.update_hour` 每日抓取时刻（默认 2）
@@ -47,6 +47,6 @@ LuCI → 网络 → **多 WAN 智能选路**（只读总览 + 手动触发）。
 ```
 scripts/        fetch_prefixes / build_db / probe / decide.lua / apply_routes / 编排
 files/          UCI 配置 + init.d + LuCI 插件
-build_run.sh    打包 wansense.run
+build_run.sh    打包 smartwan.run
 .github/        CI 自动构建 + Release
 ```

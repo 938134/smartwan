@@ -1,8 +1,8 @@
--- wansense decide.lua
+-- smartwan decide.lua
 -- 读 matrix.json，输出 decision.txt (每行: cat<TAB>best_wan)
 -- pin 类(mobile/wasu)绑同名 WAN；probe 类取质量矩阵最高分 WAN
 local mf = arg[1]
-if not mf then mf = "/usr/share/wansense/matrix.json" end
+if not mf then mf = "/usr/share/smartwan/matrix.json" end
 local cjson = require("cjson")
 local f = io.open(mf, "r")
 if not f then os.exit(2) end

@@ -1,14 +1,14 @@
 #!/bin/sh
-# wansense probe.sh
+# smartwan probe.sh
 # 探测每条 WAN 到每类运营商目标的质量，生成质量矩阵 matrix.json
 # 语义: 从 WAN_X 出口访问类别 Y 的互通质量（不是"到 Y 段是否可达"）
 # 用法: probe.sh [数据目录]
 # 环境: DRY_RUN=1 用 mock 数据（本机验证 JSON 组装用）
 set -eu
 
-DIR="${1:-/usr/share/wansense}"
+DIR="${1:-/usr/share/smartwan}"
 OUT="$DIR/matrix.json"
-CFG="wansense"
+CFG="smartwan"
 
 # ---------- 探测工具 ----------
 if [ "${DRY_RUN:-0}" = "1" ]; then

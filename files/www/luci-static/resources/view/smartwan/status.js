@@ -4,8 +4,8 @@
 'require uci';
 
 /* 多 WAN 智能选路 - 一屏总览（只读 + 手动触发） */
-var DATA_URL = '/cgi-bin/luci/admin/services/wansense/data';
-var APPLY_URL = '/cgi-bin/luci/admin/services/wansense/apply';
+var DATA_URL = '/cgi-bin/luci/admin/services/smartwan/data';
+var APPLY_URL = '/cgi-bin/luci/admin/services/smartwan/apply';
 
 function esc(s) {
   return String(s == null ? '' : s)
@@ -20,9 +20,9 @@ function scoreColor(score) {
 }
 
 function metric(label, value, sub) {
-  return '<div class="wansense-metric"><div class="wansense-metric-label">' + esc(label) +
-    '</div><div class="wansense-metric-value">' + esc(value) +
-    '</div>' + (sub ? '<div class="wansense-metric-sub">' + esc(sub) + '</div>' : '') + '</div>';
+  return '<div class="smartwan-metric"><div class="smartwan-metric-label">' + esc(label) +
+    '</div><div class="smartwan-metric-value">' + esc(value) +
+    '</div>' + (sub ? '<div class="smartwan-metric-sub">' + esc(sub) + '</div>' : '') + '</div>';
 }
 
 function wanCard(wan, matrix) {
@@ -155,10 +155,10 @@ return view.extend({
     var main = document.querySelector('.main .container, .main-content, #maincontent, .cbi-page');
     if (main) { host = main; }
     else {
-      host = document.getElementById('wansense_host');
+      host = document.getElementById('smartwan_host');
       if (!host) {
         host = document.createElement('div');
-        host.id = 'wansense_host';
+        host.id = 'smartwan_host';
         document.body.appendChild(host);
       }
     }

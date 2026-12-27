@@ -1,5 +1,5 @@
 #!/bin/sh
-# wansense build_db.sh
+# smartwan build_db.sh
 # 把抓取的分类段按 8 个归属组做去重，生成路由集合文件 + 元数据
 # 输入: <SRC>/<类名>.txt  (每行一个 CIDR)
 # 输出: <OUT>/<组名>.list + <OUT>/ipset_<组名>.restore + meta.json
@@ -8,8 +8,8 @@
 #   telecom, unicom, edu, guangdian, cloud, othercn -> probe（按探测矩阵选 WAN）
 set -eu
 
-SRC="${1:-/usr/share/wansense/prefixes}"
-OUT="${2:-/usr/share/wansense/db}"
+SRC="${1:-/usr/share/smartwan/prefixes}"
+OUT="${2:-/usr/share/smartwan/db}"
 mkdir -p "$OUT"
 
 now_ts=$(date +%s)
@@ -72,9 +72,9 @@ for g in $CLASSES; do
 
   # ipset restore
   {
-    echo "create wansense_$g hash:net family inet"
+    echo "create smartwan_$g hash:net family inet"
     while IFS= read -r p; do
-      [ -n "$p" ] && echo "add wansense_$g $p"
+      [ -n "$p" ] && echo "add smartwan_$g $p"
     done < "$OUT/$g.list"
   } > "$OUT/ipset_$g.restore"
 
