@@ -6,5 +6,6 @@ _testdb/
 _ipcn.html
 _wasu*.html
 _wasu*.txt
-wansense-*.run
+smartwan-*.run
+smartwan.run
 *.tgz

@@ -6,4 +6,5 @@
 *.yml text eol=lf
 install.sh text eol=lf
 build_run.sh text eol=lf
-*.run text eol=lf
+# .run 是构建产物，不进版本库，也不做文本规范化
+*.run binary
