@@ -27,9 +27,9 @@ start() {
   config_get_bool enabled global enabled 1
   if [ "$enabled" = "1" ]; then
     install_cron
-    # 无数据则首次全链跑（后台，避免阻塞启动）
+    # 无数据则首次全链跑（后台，避免阻塞启动；日志落盘便于排查）
     if [ ! -f "$PROG/db/meta.json" ]; then
-      "$PROG/scripts/run_once.sh" "$PROG" >/dev/null 2>&1 &
+      "$PROG/scripts/run_once.sh" "$PROG" >> "$PROG/smartwan.log" 2>&1 &
     fi
   else
     remove_cron
